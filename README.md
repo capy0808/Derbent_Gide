@@ -1,5 +1,9 @@
-# Derbent Guide
+# Derbent Guide — Android
 
-Android application based on the Derbent Guide HTML experience.
+Android WebView wrapper for the Derbent Guide HTML app.
 
-The Android version is planned as a WebView app. Build instructions and source files will be added here.
+## Build APK
+
+GitHub Actions builds a debug APK on every push to `main`. Open **Actions → Build Android APK**, wait for completion, then download the `DerbentGuide-debug-apk` artifact.
+
+Local build requires Java 17, Android SDK and Gradle 8.7: `gradle assembleDebug`.
