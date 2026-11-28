@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Derbent Guide</title>
+<title>Gorec Gide</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -205,10 +205,7 @@
   }
 
   /* MASCOT */
-  .mascot-wrap{
-    position:fixed; left:8px; bottom:calc(0px + env(safe-area-inset-bottom,0px)); z-index:55;
-    display:flex; flex-direction:column; align-items:flex-start; gap:6px;
-  }
+  .mascot-wrap{display:none!important;}
   .mascot-btn{
     width:150px; height:120px; border:none; cursor:pointer; background:transparent; padding:0;
     animation:mascot-bounce 2.6s ease-in-out infinite;
@@ -333,7 +330,7 @@
 <div class="hero">
   <div class="hero-inner">
     <div class="place">г. Дербент, Республика Дагестан</div>
-    <h1>Derbent&nbsp;Guide</h1>
+    <h1>Gorec Gide</h1>
     <p>Готовый маршрут по древнейшему городу России — без поиска гида. Выберите время поездки и интересы, и приложение соберёт путь по крепости, старому городу, набережной и местным заведениям.</p>
   </div>
 </div>
@@ -368,7 +365,7 @@
 
 </div>
 
-<footer>Derbent Guide · прототип маршрутизатора для туристов</footer>
+<footer>Gorec Gide · путеводитель по Дербенту</footer>
 
 <script>
 let ACHIEVEMENTS = [];
@@ -552,7 +549,7 @@ PLACES.forEach(p=>{
   const card = document.createElement('div');
   card.className = 'g-card';
   const media = p.photo
-    ? `<img class="g-photo" src="${p.photo}" alt="${p.name}">`
+    ? `<img class="g-photo" src="${p.photo}" alt="${p.name}" loading="lazy" decoding="async">`
     : `<div class="g-icon ${p.cat}"><svg><use href="#ic-${p.icon}"/></svg></div>`;
   card.innerHTML = `
     ${media}
