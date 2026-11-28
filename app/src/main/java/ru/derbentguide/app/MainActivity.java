@@ -96,6 +96,10 @@ public class MainActivity extends Activity {
 
     private void fixAttractionLabels(WebView view) {
         String script = "(function(){"
+            + "document.title='Gorec Guide';"
+            + "var brandWalker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),brandNode;"
+            + "while(brandNode=brandWalker.nextNode()){"
+            + "brandNode.nodeValue=brandNode.nodeValue.replace(/Derbent\\s*Guide|Derbent\\s*Gide|DerbentGuide/gi,'Gorec Guide');}"
             + "if(document.getElementById('gorec-label-fix'))return;"
             + "var style=document.createElement('style');style.id='gorec-label-fix';"
             + "style.textContent='*{box-sizing:border-box}html,body{max-width:100%;overflow-x:hidden}';"
