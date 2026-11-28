@@ -1,9 +1,8 @@
-# Derbent Guide — Android
+# Gorec Guide — Android
 
-Android WebView wrapper for the Derbent Guide HTML app.
+Android WebView wrapper for the Gorec Guide app.
 
 ## Build APK
-
-GitHub Actions builds a debug APK on every push to `main`. Open **Actions → Build Android APK**, wait for completion, then download the `DerbentGuide-debug-apk` artifact.
+GitHub Actions builds a debug APK on every push to `main`. Open **Actions → Build Android APK**, wait for completion, then download the `GorecGuide-debug-apk` artifact.
 
 Local build requires Java 17, Android SDK and Gradle 8.7: `gradle assembleDebug`.
