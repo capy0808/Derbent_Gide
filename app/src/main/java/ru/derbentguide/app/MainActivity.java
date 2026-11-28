@@ -9,7 +9,6 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.webkit.WebResourceRequest;
-import android.webkit.RenderProcessGoneDetail;
 
 public class MainActivity extends Activity {
     private WebView webView;
@@ -41,24 +40,6 @@ public class MainActivity extends Activity {
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
                 return false;
-            }
-
-            @Override
-            public boolean onRenderProcessGone(WebView view, RenderProcessGoneDetail detail) {
-                view.destroy();
-                webView = new WebView(MainActivity.this);
-                setContentView(webView);
-                WebSettings recovered = webView.getSettings();
-                recovered.setJavaScriptEnabled(true);
-                recovered.setDomStorageEnabled(true);
-                recovered.setDatabaseEnabled(true);
-                recovered.setAllowFileAccess(true);
-                recovered.setLoadWithOverviewMode(true);
-                recovered.setUseWideViewPort(true);
-                recovered.setCacheMode(WebSettings.LOAD_DEFAULT);
-                webView.setWebChromeClient(new WebChromeClient());
-                webView.loadUrl("file:///android_asset/index.html");
-                return true;
             }
         });
 
