@@ -172,7 +172,6 @@ public class MainActivity extends Activity {
             p.setColor(0xFFFFD58B);
             canvas.drawText("GOREC GUIDE", 540, 1110, p);
             p.clearShadowLayer(); p.setTypeface(sans); p.setTextSize(39);
-            p.setLetterSpacingCompat(0);
             p.setColor(0xFFFFE6BF);
             canvas.drawText("ОТКРОЙ ДЕРБЕНТ", 540, 1185, p);
             p.setAlpha(255);
