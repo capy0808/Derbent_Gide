@@ -2,6 +2,8 @@ package ru.derbentguide.app;
 
 import android.animation.ValueAnimator;
 import android.app.Activity;
+import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
 import android.view.Window;
 import android.view.WindowManager;
@@ -212,7 +214,12 @@ public class MainActivity extends Activity {
         webView.setWebViewClient(new WebViewClient() {
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
-                return false;
+                return handleExternalUrl(request.getUrl().toString());
+            }
+            @SuppressWarnings("deprecation")
+            @Override
+            public boolean shouldOverrideUrlLoading(WebView view, String url) {
+                return handleExternalUrl(url);
             }
             @Override
             public void onPageFinished(WebView view, String url) {
@@ -222,6 +229,36 @@ public class MainActivity extends Activity {
         });
         setContentView(webView);
         webView.loadUrl("file:///android_asset/index.html");
+    }
+
+    private boolean handleExternalUrl(String url) {
+        Uri uri = Uri.parse(url);
+        String scheme = uri.getScheme() == null ? "" : uri.getScheme().toLowerCase();
+        String host = uri.getHost() == null ? "" : uri.getHost().toLowerCase();
+        boolean external = scheme.equals("tel") || scheme.equals("mailto")
+                || host.equals("wa.me") || host.endsWith("whatsapp.com")
+                || host.equals("www.google.com") || host.equals("maps.google.com");
+        if (!external) return false;
+        try {
+            Intent intent = new Intent(Intent.ACTION_VIEW, uri);
+            startActivity(intent);
+        } catch (Exception e) {
+            if (host.equals("wa.me") || host.endsWith("whatsapp.com")) {
+                try {
+                    Intent browser = new Intent(Intent.ACTION_VIEW,
+                            Uri.parse("https://wa.me/79894414445"));
+                    startActivity(browser);
+                } catch (Exception ignored) {
+                    android.widget.Toast.makeText(this,
+                            "Не удалось открыть WhatsApp. Позвоните: +7 (989) 441-44-45",
+                            android.widget.Toast.LENGTH_LONG).show();
+                }
+            } else {
+                android.widget.Toast.makeText(this, "Не удалось открыть ссылку",
+                        android.widget.Toast.LENGTH_SHORT).show();
+            }
+        }
+        return true;
     }
 
     private void fixAttractionLabels(WebView view) {
