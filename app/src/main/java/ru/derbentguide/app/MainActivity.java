@@ -243,6 +243,7 @@ public class MainActivity extends Activity {
             + "if(c.getBoundingClientRect().width>100){c.style.minWidth='0';"
             + "c.style.overflow='hidden';break;}}}}})();";
         view.evaluateJavascript(script, null);
+        view.evaluateJavascript("(function(){if(document.getElementById('gorec-tours-entry'))return;var b=document.createElement('button');b.id='gorec-tours-entry';b.textContent='⛰ Экскурсии Gorec Tour';b.setAttribute('aria-label','Открыть каталог экскурсий Gorec Tour');b.style.cssText='position:fixed;right:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 82px);z-index:2147483647;border:0;border-radius:24px;padding:13px 17px;background:#183d31;color:#fff;font-size:14px;font-weight:700;box-shadow:0 4px 16px #0005;';b.onclick=function(){window.location.href='file:///android_asset/tours.html';};document.body.appendChild(b);})();", null);
     }
 
     @Override public void onBackPressed() {
