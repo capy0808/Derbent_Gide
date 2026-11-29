@@ -1,6 +1,33 @@
 plugins { id 'com.android.application' }
+
 android {
     namespace 'ru.derbentguide.app'
     compileSdk 35
-    defaultConfig { applicationId 'ru.derbentguide.app'; minSdk 23; targetSdk 35; versionCode 1; versionName '1.0' }
+
+    defaultConfig {
+        applicationId 'ru.derbentguide.app'
+        minSdk 23
+        targetSdk 35
+        versionCode 1
+        versionName '1.0'
+    }
+
+    signingConfigs {
+        release {
+            def storePath = System.getenv('RELEASE_STORE_FILE')
+            if (storePath) {
+                storeFile file(storePath)
+            }
+            storePassword System.getenv('RELEASE_STORE_PASSWORD')
+            keyAlias System.getenv('RELEASE_KEY_ALIAS')
+            keyPassword System.getenv('RELEASE_KEY_PASSWORD')
+        }
+    }
+
+    buildTypes {
+        release {
+            signingConfig signingConfigs.release
+            minifyEnabled false
+        }
+    }
 }
