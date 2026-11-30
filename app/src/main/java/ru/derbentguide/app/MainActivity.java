@@ -37,14 +37,15 @@ public class MainActivity extends Activity {
     }
 
     private void showAnimatedSplash() {
-        final CinematicSplashView splash = new CinematicSplashView();
+        WebView splash = new WebView(this);
+        splash.setBackgroundColor(Color.BLACK);
+        splash.getSettings().setJavaScriptEnabled(false);
+        splash.getSettings().setAllowFileAccess(true);
         setContentView(splash);
+        splash.loadUrl("file:///android_asset/splash.html");
         splashAnimator = ValueAnimator.ofFloat(0f, 1f);
         splashAnimator.setDuration(5000L);
         splashAnimator.setInterpolator(new AccelerateDecelerateInterpolator());
-        splashAnimator.addUpdateListener(a -> {
-            splash.setProgress((Float) a.getAnimatedValue());
-        });
         splashAnimator.addListener(new android.animation.AnimatorListenerAdapter() {
             @Override public void onAnimationEnd(android.animation.Animator animation) {
                 if (!isFinishing()) openGuide();
