@@ -1,0 +1,77 @@
+name: Capture RuStore screenshots
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/android-screenshots.yml'
+      - 'app/**'
+      - 'build.gradle'
+      - 'settings.gradle'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  screenshots:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Build debug APK
+        run: gradle --no-daemon assembleDebug
+
+      - name: Capture actual app screens on Android emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_2
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
+          script: |
+            mkdir -p screenshots
+            adb shell wm size 1080x1920
+            adb shell wm density 420
+            adb install app/build/outputs/apk/debug/app-debug.apk
+            adb shell am start -n ru.derbentguide.app/.MainActivity
+            sleep 8
+            adb shell screencap -p /sdcard/gorec-home.png
+            adb pull /sdcard/gorec-home.png screenshots/01-home.png
+            adb shell input tap 540 980
+            sleep 4
+            adb shell screencap -p /sdcard/gorec-tours.png
+            adb pull /sdcard/gorec-tours.png screenshots/02-tours.png
+            adb shell input swipe 540 1680 540 560 500
+            sleep 2
+            adb shell screencap -p /sdcard/gorec-tours-list.png
+            adb pull /sdcard/gorec-tours-list.png screenshots/03-tours-list.png
+            file screenshots/*.png
+            identify screenshots/*.png
+            test "$(find screenshots -maxdepth 1 -name '*.png' | wc -l)" -eq 3
+
+      - name: Upload screenshots
+        uses: actions/upload-artifact@v4
+        with:
+          name: GorecGuide-RuStore-screenshots-9x16
+          path: screenshots/*.png
+          if-no-files-found: error
+          retention-days: 30
